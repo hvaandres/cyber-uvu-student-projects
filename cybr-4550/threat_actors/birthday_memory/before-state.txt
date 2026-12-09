@@ -1,0 +1,12 @@
+===== BEFORE STATE SNAPSHOT =====
+Captured: 2026-12-08T19:24:38-07:00
+Host: JXED71
+
+===== docker compose ps =====
+NAME               IMAGE                COMMAND                  SERVICE    CREATED        STATUS                 PORTS
+thebirthdates-db   postgres:16-alpine   "docker-entrypoint.s…"   postgres   2 months ago   Up 2 hours (healthy)   0.0.0.0:5544->5432/tcp, [::]:5544->5432/tcp
+
+===== Reachability checks =====
+API    /api/health          -> HTTP 200  {"status":"ok","database":"thebirthdates"}
+API    /api/birthdays count -> 8
+Client http://localhost:5173 -> HTTP 200
